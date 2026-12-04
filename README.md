@@ -73,5 +73,6 @@ See [LICENSE](LICENSE).
 You may use, study, change and share them. If you distribute a modified version, it must
 also be released under the GPLv3 with its source code.
 
-TUWS is built with [NIH-plug](https://github.com/robbert-vdh/nih-plug), whose VST3
-bindings are GPLv3-licensed. This is one of the reasons the whole project uses GPLv3.
+TUWS will be built with [nice-plug](https://codeberg.org/RustAudio/nice-plug), a community-led
+fork of NIH-plug (D18 in [`docs/DECISIONS.md`](docs/DECISIONS.md)). The whole project uses GPLv3
+so that it and everything derived from it stays open (D2).
