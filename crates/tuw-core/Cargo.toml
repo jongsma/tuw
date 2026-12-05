@@ -12,7 +12,7 @@ repository.workspace = true
 homepage.workspace = true
 publish.workspace = true
 
-# No GUI or plugin dependencies (no egui, no nih-plug): any tool must be able to use this crate.
+# No GUI or plugin dependencies (no egui, no nice-plug): any tool must be able to use this crate.
 [dependencies]
 tuw3.workspace = true
 rustfft = "6.4"

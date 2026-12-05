@@ -82,12 +82,12 @@ the filter's own delay (see the caveats below).
 - *Morphing over time.* If the morph position changes between blocks, the filter jumps at the
   block edge; crossfade between the old and new filter's output, or smooth the position.
 - *Block size and latency.* The host chooses the size of each `process()` buffer and can change
-  it on every call (small blocks live, large ones offline, short ones at loop ends; NIH-plug
-  can split blocks for sample-accurate automation). The FFT block size therefore cannot follow
+  it on every call (small blocks live, large ones offline, short ones at loop ends; nice-plug
+  can split blocks for sample-accurate automation, `SAMPLE_ACCURATE_AUTOMATION`). The FFT block size therefore cannot follow
   the host: collect input in a FIFO, process fixed blocks of L samples, and output them L
   samples late. The total latency is those L samples plus the filter's own delay (half the
   filter length for linear phase, close to zero for minimum phase); report it to the host
-  (`context.set_latency_samples()` in NIH-plug). At 48 kHz, 256 samples is 5.3 ms and 1024 is
+  (`context.set_latency_samples()` in nice-plug). At 48 kHz, 256 samples is 5.3 ms and 1024 is
   21 ms. Hosts compensate reported latency during playback, instrument tracks included, but
   not for live input: a player hitting keys over MIDI hears it as a delay between key and
   sound. Partitioned convolution shortens the block part, so long filters can run with a
@@ -192,7 +192,7 @@ resampling to 2048.
 
 All frames share one phase accumulator, so morphing does not cause phase discontinuities.
 The real issue is zipper noise from stepping the morph position: smooth the Y/Z parameters
-(NIH-plug `Smoother`). Mixing interpolated reads per sample is preferable to rebuilding a
+(nice-plug's `Smoother`). Mixing interpolated reads per sample is preferable to rebuilding a
 blended table.
 
 Use one phase convention throughout: normalised phase (Δφ = f/fs, wrap at 1) or index phase

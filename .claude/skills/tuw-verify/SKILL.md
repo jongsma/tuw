@@ -25,7 +25,7 @@ commit the branch started from (`BASE`, normally `origin/main`).
    `git diff --name-only --diff-filter=A BASE...HEAD -- '*.rs' | xargs -r grep -L 'SPDX-License-Identifier: GPL-3.0-or-later'`
    prints nothing.
 8. Crate direction (`tuwe`/`tuws` → `tuw-core` → `tuw3`): `tuw3` and `tuw-core` gained no
-   dependency on a crate above them, and no `egui` / `nih-plug` / file I/O in `tuw3`.
+   dependency on a crate above them, and no `egui` / `nice-plug` / file I/O in `tuw3`.
 9. Report briefly:
    - `VERIFY: GREEN (<n> tests)` or `VERIFY: RED — <first error in one line>`
    - which optional steps ran (5, 6) and which did not.

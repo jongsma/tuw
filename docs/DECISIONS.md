@@ -27,6 +27,10 @@ closed plugin.
 **Why:** NIH-plug's VST3 bindings are GPLv3, so a VST3 build of TUWS has to be GPLv3
 anyway. Using the same license everywhere keeps it simple and keeps derivatives open.
 
+**Update (D18, Dec 2026):** TUWS moves to nice-plug, whose VST3 bindings are MIT or Apache-2.0,
+so the first reason no longer holds. The licence stays `GPL-3.0-or-later` (maintainer): one licence
+everywhere, and derivatives stay open.
+
 **Still open:** the TUW3 *specification* itself may get a separate permissive license so
 proprietary tools can implement the format too (see `SPEC.md`).
 
@@ -43,12 +47,12 @@ afterwards: DAWs use them to find the plugin in saved projects.
 ## D4. Language and frameworks
 
 - **Rust** for everything.
-- **NIH-plug** for the plugin layer (VST3 + CLAP).
+- **NIH-plug** for the plugin layer (VST3 + CLAP). **Superseded by D18:** nice-plug.
 - **egui** for the cross-platform GUI.
 - **`rustfft`** for spectral work, **`hound`** for WAV I/O.
 
 JUCE was considered but is C++ only. NIH-plug's standalone mode covers what JUCE's
-AudioPluginHost would have been used for.
+AudioPluginHost would have been used for (nice-plug keeps that standalone mode, D18).
 
 ## D5. Workspace and crate names (Oct 2026)
 
@@ -59,7 +63,7 @@ AudioPluginHost would have been used for.
 | `tuw3` | TUW3 bytes ↔ table conversion only, no file I/O | std (plus a metadata parser once that is decided) |
 | `tuw-core` | Wavetable engine: frames, bilinear morph, analysis, bandlimiting | `tuw3` |
 | `tuwe` | The editor (binary, egui) | `tuw-core` |
-| `tuws` | The plugin (NIH-plug), Phase 4 | `tuw-core` |
+| `tuws` | The plugin (nice-plug, D18), Phase 4 | `tuw-core` |
 
 **Why:** the generic name `wavetable-core` didn't match TUW/TUWE/TUWS/TUW3. Splitting the format
 into its own crate keeps it dependency-light, so other tools can read and write TUW3 without
@@ -107,7 +111,8 @@ axis labels). See [`SPEC.md`](SPEC.md).
 ## D9. Testing layers
 
 1. `cargo test`: headless DSP and format tests (the default; numbers are the spec)
-2. NIH-plug standalone (`--features standalone`): main real-time listening loop
+2. Plugin standalone (`--features standalone`): main real-time listening loop (NIH-plug's,
+   now nice-plug's, D18)
 3. `pluginval`: DAW compatibility
 4. Carla or Reaper: external host checks when needed
 
@@ -288,3 +293,31 @@ milestone ([#23](https://github.com/jongsma/tuw/issues/23)).
 interface, and Phase 2 and TUWS reuse the engine, so the engine must be right even where the UI is
 rough. The three foundations are the parts that would force rework of every slice if guessed
 wrong; building them first, headless and tested, avoids that.
+
+## D18. TUWS is built with nice-plug, not NIH-plug (Dec 2026)
+
+**Decision:** the TUWS plugin layer uses [nice-plug](https://codeberg.org/RustAudio/nice-plug)
+instead of NIH-plug ([#47](https://github.com/jongsma/tuw/issues/47)). It updates D4 (frameworks),
+D5 (the `tuws` crate) and D9 (the standalone listening loop). The licence stays
+`GPL-3.0-or-later`; D2's reasoning is corrected.
+
+1. **Why it matters now, though TUWS is Phase 4:** nothing depends on either framework yet, but the
+   docs point every contributor at NIH-plug, which is in maintenance mode.
+2. **Minimum Rust version:** nice-plug needs Rust 1.88 (TUW: 1.85). When `tuws` is added, either
+   the workspace moves to 1.88 or `tuws` sets its own `rust-version`; decided with Phase 4.
+3. **Re-check at Phase 4:** the Rust plugin ecosystem moved within a year, so the choice is checked
+   again before `tuws` is built.
+
+**Why:**
+
+- NIH-plug's README says "NIH-plug the plugin framework is currently in maintenance mode" and
+  points framework users to a community fork at `codeberg.org/BillyDM/nih-plug`, which now serves
+  RustAudio/nice-plug. nice-plug "started out as a fork of the awesome NIH-plug framework" and is
+  now a community-led project: version 0.4.2, last commit 31 Oct 2026 (checked 4 Dec 2026).
+- It keeps what TUWS needs from NIH-plug: VST3 and CLAP, a standalone mode (CPAL and JACK, with
+  MIDI and transport), parameters with built-in smoothers, and an egui adapter
+  (`nice-plug-egui`).
+- Its VST3 bindings are the `vst3` crate (coupler-rs, MIT or Apache-2.0) instead of NIH-plug's
+  GPLv3 `vst3-sys`; the framework itself is ISC, like NIH-plug. Both are GPL-compatible.
+- Considered: staying on NIH-plug (stable, but its own README sends framework users elsewhere),
+  and deciding only at Phase 4 (leaves the docs pointing at a framework in maintenance mode).
