@@ -7,7 +7,7 @@ follow this file and point out the conflict.
 ## Project at a glance
 
 - **TUWE**: wavetable editor (`crates/tuwe`)
-- **TUWS**: VST3/CLAP synthesizer plugin, built with NIH-plug (`crates/tuws`, Phase 4)
+- **TUWS**: VST3/CLAP synthesizer plugin, built with nice-plug (`crates/tuws`, Phase 4; D18)
 - **tuw-core**: shared wavetable engine, used by TUWE and TUWS (`crates/tuw-core`)
 - **tuw3**: converts between TUW3 file bytes and validated wavetables; no file I/O (`crates/tuw3`)
 - **TUW3**: open 3D wavetable file format, specified in `docs/SPEC.md`
@@ -59,7 +59,7 @@ These rules apply to everything reachable from an audio callback (`process()` an
 - No logging or `println!` on the audio thread
 - No `panic!`, `unwrap()` or `expect()` on values that can fail at runtime; handle the failure explicitly
 - Preallocate buffers in `initialize()`/`reset()`, sized for the maximum block size
-- Use lock-free mechanisms (atomics, NIH-plug parameter smoothing, ring buffers) for GUI ↔ audio communication
+- Use lock-free mechanisms (atomics, nice-plug parameter smoothing, ring buffers) for GUI ↔ audio communication
 - Guard against denormals and NaN/Inf in feedback paths
 
 If you are unsure whether code runs on the audio thread, assume it does.
@@ -105,7 +105,7 @@ If you are unsure whether code runs on the audio thread, assume it does.
 - Keep `tuw3` free of DSP, GUI and plugin dependencies, and free of file I/O: it only converts
   between TUW3 bytes and tables. `read` and `write` there mean bytes → table and table → bytes;
   the caller moves the bytes to and from disk.
-- Keep `tuw-core` free of GUI and plugin dependencies (no `egui`, no `nih-plug`).
+- Keep `tuw-core` free of GUI and plugin dependencies (no `egui`, no `nice-plug`).
   Both must be usable by any tool.
 - Errors: use typed errors in `tuw3` and `tuw-core`; reserve `anyhow`-style errors for binaries.
 - Public items in `tuw3` and `tuw-core` get doc comments; they are meant to be read and learned from.
